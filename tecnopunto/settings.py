@@ -1,11 +1,19 @@
+import os
 from pathlib import Path
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# Configuracion de las rutas estaticas
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# rutas estaticas
+STATIC_URL = '/static/'
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
+#Directorios staticos
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-&edb4+n5prv^6w@3ac4mf4_9b_q0mb_0p270a^v3++t3(wyik%'
@@ -43,7 +51,7 @@ ROOT_URLCONF = 'tecnopunto.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [ BASE_DIR / 'templates' ],  # carpeta global donde está base.html
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
